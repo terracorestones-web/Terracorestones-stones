@@ -172,7 +172,8 @@ div[style*="flex:0 0 180px"] { display: none !important; }
   "description": "India stone procurement, QA and logistics consultancy for architects, designers and developers.",
   "founder": {
     "@type": "Person",
-    "name": "Kush Sharma"
+    "name": "Kush Sharma",
+    "sameAs": ["https://www.linkedin.com/in/kush-sharma-06b907420"]
   },
   "email": "contact@terracorestones.com",
   "telephone": "+917742905658",
@@ -466,6 +467,7 @@ div[style*="flex:0 0 180px"] { display: none !important; }
         <div class="social-row">
           <a href="https://instagram.com/terracorestones" target="_blank" rel="noopener">INSTAGRAM</a>
           <a href="https://threads.net/@terracorestones" target="_blank" rel="noopener">THREADS</a>
+          <a href="https://www.linkedin.com/in/kush-sharma-06b907420" target="_blank" rel="noopener" aria-label="Kush Sharma on LinkedIn">LINKEDIN</a>
         </div>
       </div>
     <div style="flex:0 0 180px;text-align:center;padding-top:0.5rem;">
@@ -500,7 +502,7 @@ div[style*="flex:0 0 180px"] { display: none !important; }
       <div class="enq-grid">
         <div><label for="enq-name">Name *</label><input id="enq-name" name="name" type="text" autocomplete="name" maxlength="100" required/></div>
         <div><label for="enq-email">Email *</label><input id="enq-email" name="email" type="email" autocomplete="email" maxlength="150" required/></div>
-        <div><label for="enq-phone">WhatsApp or phone</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"/></div>
+        <div><label for="enq-phone">WhatsApp or phone *</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="[\d\s+\(\)\.\-]{7,40}" title="Phone number with country code, for example +91 98765 43210" required/></div>
         <div><label for="enq-country">Destination country</label><input id="enq-country" name="destination_country" type="text" autocomplete="country-name" maxlength="80"/></div>
         <div class="enq-full"><label for="enq-stone">Stone or product</label>
           <select id="enq-stone" name="stone">
@@ -510,7 +512,7 @@ div[style*="flex:0 0 180px"] { display: none !important; }
             <option>Outdoor and cladding</option><option>Pool and deck</option><option>Wall panels</option><option>Mosaic</option>
             <option>Inspection of an existing order</option><option>Other</option>
           </select></div>
-        <div class="enq-full"><label for="enq-message">Project details *</label>
+        <div class="enq-full"><label for="enq-message">Enquiry details *</label>
           <textarea id="enq-message" name="message" maxlength="3000" placeholder="Sizes, finish, approximate quantity and when you need it" required></textarea></div>
       </div>
       <button type="submit">Send enquiry</button>

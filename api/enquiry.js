@@ -4,7 +4,7 @@ const TO = 'contact@terracorestones.com';
 const FROM = process.env.ENQUIRY_FROM || 'Terracore website <onboarding@resend.dev>';
 const FIELDS = [
   ['name', 'Name', 100], ['email', 'Email', 150], ['phone', 'WhatsApp or phone', 40],
-  ['destination_country', 'Destination country', 80], ['stone', 'Stone or product', 80], ['message', 'Project details', 3000],
+  ['destination_country', 'Destination country', 80], ['stone', 'Stone or product', 80], ['message', 'Enquiry details', 3000],
 ];
 
 module.exports = async (req, res) => {
@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
 
   const d = {};
   for (const [key, , max] of FIELDS) d[key] = typeof body[key] === 'string' ? body[key].trim().slice(0, max) : '';
-  if (!d.name || !d.message || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(d.email)) return res.status(400).json({ success: false });
+  if (!d.name || !d.message || d.phone.replace(/\D/g, '').length < 7 || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(d.email)) return res.status(400).json({ success: false });
 
   try {
     const r = await fetch('https://api.resend.com/emails', {
