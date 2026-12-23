@@ -473,6 +473,51 @@ div[style*="flex:0 0 180px"] { display: none !important; }
       <p style="margin-top:1rem;letter-spacing:.05em;">KUSH SHARMA<br/>FOUNDER, TERRACORESTONES</p>
       </div>
     </div>
+    <form class="enquiry" id="enquiryForm" action="https://formsubmit.co/contact@terracorestones.com" method="post">
+      <style>
+        .enquiry { max-width:720px; margin:3rem auto 0; padding-top:2.4rem; border-top:1px solid rgba(200,168,130,.18); text-align:left; }
+        .enquiry h3 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(1.5rem,3vw,1.9rem); letter-spacing:.03em; text-align:center; margin-bottom:.5rem; }
+        .enquiry .enq-sub { font-size:.85rem; font-weight:300; line-height:1.8; opacity:.85; text-align:center; margin-bottom:1.8rem; }
+        .enq-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.2rem; }
+        .enq-full { grid-column:1 / -1; }
+        .enquiry label { display:block; font-size:.78rem; letter-spacing:.05em; color:var(--sand); margin-bottom:.4rem; }
+        .enquiry input, .enquiry select, .enquiry textarea { width:100%; padding:.8rem .9rem; font:300 1rem 'Jost',sans-serif; color:var(--cream);
+          background:var(--deep); border:1px solid rgba(200,168,130,.35); border-radius:3px; color-scheme:dark; }
+        .enquiry textarea { resize:vertical; min-height:130px; line-height:1.6; }
+        .enquiry :is(input,select,textarea,button):focus-visible { outline:2px solid var(--brass); outline-offset:2px; }
+        .enquiry button { display:block; margin:1.5rem auto 0; padding:.95rem 2.2rem; font:500 .85rem 'Jost',sans-serif; letter-spacing:.1em;
+          color:var(--deep); background:var(--sand); border:0; border-radius:3px; cursor:pointer; transition:background .2s; }
+        .enquiry button:hover { background:var(--cream); }
+        .enquiry button:disabled { opacity:.6; cursor:wait; }
+        .enq-status { margin-top:1.1rem; text-align:center; font-size:.92rem; line-height:1.7; }
+        .enq-status a { color:var(--sand); }
+        .enq-hp { position:absolute; left:-9999px; }
+        @media (max-width:600px) { .enq-grid { grid-template-columns:1fr; } .enquiry button { width:100%; } }
+      </style>
+      <h3>Planning a natural stone project?</h3>
+      <p class="enq-sub">Tell us what you need and where it is going. Kush will reply by email or WhatsApp.</p>
+      <input type="hidden" name="_subject" value="New enquiry from terracorestones.com"/>
+      <input type="hidden" name="_template" value="table"/>
+      <div class="enq-hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"/></div>
+      <div class="enq-grid">
+        <div><label for="enq-name">Name *</label><input id="enq-name" name="name" type="text" autocomplete="name" maxlength="100" required/></div>
+        <div><label for="enq-email">Email *</label><input id="enq-email" name="email" type="email" autocomplete="email" maxlength="150" required/></div>
+        <div><label for="enq-phone">WhatsApp or phone</label><input id="enq-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"/></div>
+        <div><label for="enq-country">Destination country</label><input id="enq-country" name="destination_country" type="text" autocomplete="country-name" maxlength="80"/></div>
+        <div class="enq-full"><label for="enq-stone">Stone or product</label>
+          <select id="enq-stone" name="stone">
+            <option value="Not sure yet">Not sure yet</option>
+            <option>Marble</option><option>Granite</option><option>Limestone</option><option>Basalt</option>
+            <option>Fluted panels</option><option>Stone furniture</option><option>Inlay work</option>
+            <option>Outdoor and cladding</option><option>Pool and deck</option><option>Wall panels</option><option>Mosaic</option>
+            <option>Inspection of an existing order</option><option>Other</option>
+          </select></div>
+        <div class="enq-full"><label for="enq-message">Project details *</label>
+          <textarea id="enq-message" name="message" maxlength="3000" placeholder="Sizes, finish, approximate quantity and when you need it" required></textarea></div>
+      </div>
+      <button type="submit">Send enquiry</button>
+      <p class="enq-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -616,6 +661,31 @@ div[style*="flex:0 0 180px"] { display: none !important; }
     if (prev) prev.addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior:'smooth' }));
     const hint = document.getElementById('swipeHint');
     scroller.addEventListener('scroll', () => { if (hint) hint.classList.add('hide'); }, { once:true });
+  })();
+  (function(){
+    const form = document.getElementById('enquiryForm');
+    if (!form) return;
+    const status = form.querySelector('.enq-status'), btn = form.querySelector('button');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = '';
+      try {
+        const res = await fetch(form.action.replace('.co/', '.co/ajax/'), {
+          method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body:JSON.stringify(data)
+        });
+        const out = await res.json();
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+        form.reset();
+        status.textContent = 'Thank you. Your enquiry has been sent.';
+      } catch (err) {
+        const a = document.createElement('a');
+        a.href = 'https://wa.me/917742905658?text=' + encodeURIComponent(
+          [data.name, data.email, data.phone, data.destination_country, data.stone, data.message].filter(Boolean).join('\n'));
+        a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Send it on WhatsApp instead';
+        status.replaceChildren('Your enquiry could not be sent. ', a, '.');
+      } finally { btn.disabled = false; btn.textContent = 'Send enquiry'; }
+    });
   })();
 </script>
 </body>
