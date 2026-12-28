@@ -668,6 +668,7 @@ div[style*="flex:0 0 180px"] { display: none !important; }
     const status = form.querySelector('.enq-status'), btn = form.querySelector('button');
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (btn.disabled) return;
       const data = Object.fromEntries(new FormData(form));
       btn.disabled = true; btn.textContent = 'Sending...'; status.textContent = '';
       try {
@@ -679,6 +680,12 @@ div[style*="flex:0 0 180px"] { display: none !important; }
         if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
         form.reset();
         status.textContent = 'Thank you. Your enquiry has been sent.';
+        // Count only confirmed enquiry submissions, never a failed request.
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'conversion', { 'send_to': 'AW-18648106408/B38gCKDa9tUdEKiLjrxF' });
+          }
+        } catch (_) { /* Tracking must not affect enquiry delivery. */ }
       } catch (err) {
         const a = document.createElement('a');
         a.href = 'https://wa.me/917742905658?text=' + encodeURIComponent(
