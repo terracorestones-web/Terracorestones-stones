@@ -26,6 +26,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18648106408');
+  gtag('config', 'G-4XEM7HQKXH', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
   <style>
@@ -695,6 +696,15 @@ div[style*="flex:0 0 180px"] { display: none !important; }
       } finally { btn.disabled = false; btn.textContent = 'Send enquiry'; }
     });
   })();
+  // Track contact intent in GA4 only; never send the link URL, message or form data.
+  document.addEventListener('click', function(event) {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link || typeof gtag !== 'function') return;
+    const href = link.getAttribute('href') || '';
+    const eventName = href.startsWith('https://wa.me/') ? 'whatsapp_click' :
+      href.startsWith('mailto:') ? 'email_click' : null;
+    if (eventName) gtag('event', eventName, { 'send_to': 'G-4XEM7HQKXH' });
+  });
 </script>
 </body>
 </html>
